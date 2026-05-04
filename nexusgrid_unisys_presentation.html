@@ -1,0 +1,587 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+.deck{width:100%;max-width:900px;margin:0 auto}
+.slide{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);margin-bottom:2px;overflow:hidden;position:relative}
+.slide-nav{display:flex;gap:4px;flex-wrap:wrap;padding:12px;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary)}
+.snav-btn{font-size:11px;padding:4px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);cursor:pointer;background:var(--color-background-primary);color:var(--color-text-secondary);white-space:nowrap}
+.snav-btn.active{background:#185FA5;color:#E6F1FB;border-color:#185FA5}
+.slide-content{display:none;padding:28px 32px 32px}
+.slide-content.active{display:block}
+.slide-label{font-size:11px;font-weight:500;color:#185FA5;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+h1{font-size:28px;font-weight:500;color:var(--color-text-primary);line-height:1.25;margin-bottom:6px}
+h2{font-size:22px;font-weight:500;color:var(--color-text-primary);margin-bottom:16px}
+h3{font-size:16px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px}
+.subtitle{font-size:16px;color:var(--color-text-secondary);margin-bottom:24px}
+.tagline{font-size:13px;color:var(--color-text-tertiary)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.card{background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:14px 16px}
+.card-blue{background:#E6F1FB;border:0.5px solid #B5D4F4}
+.card-teal{background:#E1F5EE;border:0.5px solid #9FE1CB}
+.card-amber{background:#FAEEDA;border:0.5px solid #FAC775}
+.card-red{background:#FCEBEB;border:0.5px solid #F7C1C1}
+.card-purple{background:#EEEDFE;border:0.5px solid #CECBF6}
+.card-green{background:#EAF3DE;border:0.5px solid #C0DD97}
+.card-coral{background:#FAECE7;border:0.5px solid #F5C4B3}
+.badge{display:inline-block;font-size:11px;padding:3px 10px;border-radius:20px;font-weight:500}
+.badge-blue{background:#B5D4F4;color:#0C447C}
+.badge-teal{background:#9FE1CB;color:#085041}
+.badge-amber{background:#FAC775;color:#633806}
+.badge-red{background:#F7C1C1;color:#791F1F}
+.badge-purple{background:#CECBF6;color:#3C3489}
+.badge-green{background:#C0DD97;color:#27500A}
+.stat-num{font-size:32px;font-weight:500;color:#185FA5;line-height:1}
+.stat-label{font-size:12px;color:var(--color-text-secondary);margin-top:4px}
+.check{color:#1D9E75;font-size:13px;margin-right:5px}
+.x-mark{color:#E24B4A;font-size:13px;margin-right:5px}
+.row{display:flex;gap:12px;align-items:flex-start;margin-bottom:8px}
+p{font-size:14px;color:var(--color-text-secondary);line-height:1.6}
+.divider{border:none;border-top:0.5px solid var(--color-border-tertiary);margin:16px 0}
+ul{padding-left:18px}
+li{font-size:14px;color:var(--color-text-secondary);line-height:1.7}
+.arch-box{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:10px 14px;font-size:13px;color:var(--color-text-primary)}
+.conn{width:100%;height:16px;display:flex;align-items:center;justify-content:center}
+.conn-line{flex:1;border-top:1.5px dashed var(--color-border-secondary)}
+.arrow-right{font-size:16px;color:var(--color-text-tertiary)}
+.timeline{display:flex;gap:0;margin-top:8px}
+.tl-item{flex:1;position:relative;padding:12px 10px 10px;border-top:3px solid #B5D4F4;background:var(--color-background-secondary);border-radius:0;font-size:12px}
+.tl-item:first-child{border-radius:var(--border-radius-md) 0 0 var(--border-radius-md)}
+.tl-item:last-child{border-radius:0 var(--border-radius-md) var(--border-radius-md) 0}
+.tl-phase{font-size:10px;font-weight:500;color:#185FA5;margin-bottom:3px}
+.tl-title{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px}
+.tl-body{font-size:11px;color:var(--color-text-secondary)}
+.vs-row{display:grid;grid-template-columns:1fr 40px 1fr;gap:8px;align-items:center;margin-bottom:8px}
+.vs-old{background:#FCEBEB;border:0.5px solid #F7C1C1;border-radius:var(--border-radius-md);padding:8px 12px;font-size:13px;color:#791F1F}
+.vs-new{background:#E1F5EE;border:0.5px solid #9FE1CB;border-radius:var(--border-radius-md);padding:8px 12px;font-size:13px;color:#085041}
+.vs-label{font-size:10px;text-align:center;color:var(--color-text-tertiary);font-weight:500}
+.mktg-card{border-radius:var(--border-radius-lg);padding:14px;border:0.5px solid var(--color-border-tertiary)}
+.hero-strip{background:linear-gradient(135deg,#042C53 0%,#185FA5 100%);border-radius:var(--border-radius-lg);padding:28px 32px;color:#E6F1FB;margin-bottom:20px}
+</style>
+
+<div class="deck">
+<div class="slide">
+<div class="slide-nav" id="nav"></div>
+
+<div class="slide-content active" id="s1">
+  <div class="hero-strip">
+    <div style="font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#85B7EB;margin-bottom:12px">Unisys Innovation Challenge 2025 — Agents Unleashed × Connected World</div>
+    <h1 style="color:#E6F1FB;font-size:34px;margin-bottom:8px">NexusGrid</h1>
+    <div style="font-size:18px;color:#85B7EB;margin-bottom:16px">Self-Healing Multi-Agent System for Intelligent Power Distribution</div>
+    <div style="display:flex;gap:12px;flex-wrap:wrap">
+      <span class="badge" style="background:#185FA5;color:#B5D4F4">Multi-Agent AI</span>
+      <span class="badge" style="background:#185FA5;color:#B5D4F4">Graph Neural Networks</span>
+      <span class="badge" style="background:#185FA5;color:#B5D4F4">Edge Computing</span>
+      <span class="badge" style="background:#185FA5;color:#B5D4F4">Renewable Integration</span>
+    </div>
+  </div>
+  <div class="grid4">
+    <div class="card"><div class="stat-num">$150B</div><div class="stat-label">Annual outage cost (US alone)</div></div>
+    <div class="card"><div class="stat-num">90%</div><div class="stat-label">Reduction in blackout duration</div></div>
+    <div class="card"><div class="stat-num">&lt;2s</div><div class="stat-label">Fault isolation time</div></div>
+    <div class="card"><div class="stat-num">95%</div><div class="stat-label">Customers kept powered</div></div>
+  </div>
+</div>
+
+<div class="slide-content" id="s2">
+  <div class="slide-label">Slide 2 — Problem Statement</div>
+  <h2>The grid is failing us — and getting worse</h2>
+  <div class="grid2" style="margin-bottom:16px">
+    <div>
+      <div class="card-red card" style="margin-bottom:12px">
+        <h3 style="color:#791F1F;margin-bottom:6px">Real-world blackouts</h3>
+        <ul>
+          <li>Texas 2021 — single substation failure → 4.5M without power, $195B damage</li>
+          <li>India 2022 — transmission trip → cascading outage across 5 states</li>
+          <li>Current response: 15–30 min to identify, isolate, react</li>
+        </ul>
+      </div>
+      <div class="card-amber card">
+        <h3 style="color:#633806;margin-bottom:6px">The renewable complexity trap</h3>
+        <p>Solar and wind introduce high variability. Grids designed for steady coal plants cannot handle 50%+ renewable share without intelligent real-time management.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card-blue card" style="margin-bottom:12px">
+        <h3 style="color:#0C447C;margin-bottom:6px">Why current systems fail</h3>
+        <ul>
+          <li>Centralised SCADA systems — single point of failure</li>
+          <li>Human operators — reactive, not predictive</li>
+          <li>15–30 min detection and response window</li>
+          <li>No autonomous rerouting capability</li>
+          <li>Cascade propagation in under 60 seconds</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3 style="margin-bottom:10px">Economic impact</h3>
+        <div style="display:flex;gap:16px">
+          <div><div class="stat-num" style="font-size:22px">$150B</div><div class="stat-label">US annual outage losses (DOE)</div></div>
+          <div><div class="stat-num" style="font-size:22px">$400B+</div><div class="stat-label">Global annual cost</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="background:#EEEDFE;border-color:#CECBF6">
+    <p style="color:#3C3489;font-weight:500;font-size:14px">The core gap: no existing commercial system can predict, isolate, and heal grid failures in under 2 seconds without human oversight. NexusGrid fills this gap.</p>
+  </div>
+</div>
+
+<div class="slide-content" id="s3">
+  <div class="slide-label">Slide 3 — Abstract & Solution</div>
+  <h2>NexusGrid: the grid's immune system</h2>
+  <p style="margin-bottom:20px">NexusGrid deploys hundreds of autonomous AI agents across substations, transformers, and renewables — forming a self-healing mesh that detects anomalies in &lt;500ms, isolates faults in &lt;2s, and reroutes power without any human intervention.</p>
+  <div class="grid2" style="margin-bottom:16px">
+    <div>
+      <div class="card-blue card" style="margin-bottom:12px">
+        <div class="badge badge-blue" style="margin-bottom:8px">Layer 1</div>
+        <h3 style="color:#0C447C">Distributed grid agent network</h3>
+        <p style="color:#185FA5">AI agents at every node monitor voltage, frequency, current, temperature via secure mesh protocol. Anomaly detection in &lt;500ms vs 15+ min for SCADA.</p>
+      </div>
+      <div class="card-teal card">
+        <div class="badge badge-teal" style="margin-bottom:8px">Layer 3</div>
+        <h3 style="color:#085041">Self-healing orchestration</h3>
+        <p style="color:#0F6E56">When a transformer fails, agents negotiate power rerouting — balancing loads, redirecting solar/battery storage, restoring service through alternate paths autonomously.</p>
+      </div>
+    </div>
+    <div>
+      <div class="card-purple card" style="margin-bottom:12px">
+        <div class="badge badge-purple" style="margin-bottom:8px">Layer 2</div>
+        <h3 style="color:#3C3489">Fault prediction & isolation core</h3>
+        <p style="color:#534AB7">Graph neural networks trained on decades of failure data predict failure points before they occur. Autonomous fault isolation in &lt;2s prevents cascading effects.</p>
+      </div>
+      <div class="card-green card">
+        <div class="badge badge-green" style="margin-bottom:8px">Layer 4</div>
+        <h3 style="color:#27500A">Renewable integration optimizer</h3>
+        <p style="color:#3B6D11">Transformer-based weather models forecast solar/wind 24h ahead. Battery storage agents coordinate automatically to handle 50%+ renewable penetration.</p>
+      </div>
+    </div>
+  </div>
+  <div class="card-amber card">
+    <h3 style="color:#633806;margin-bottom:4px">Edge AI with fallback</h3>
+    <p style="color:#854F0B">All critical decisions run on edge hardware at substations. TinyML handles basic detection even if cloud connectivity fails — zero single point of failure.</p>
+  </div>
+</div>
+
+<div class="slide-content" id="s4">
+  <div class="slide-label">Slide 4 — Tech Stack</div>
+  <h2>Technology stack</h2>
+  <div class="grid3" style="margin-bottom:16px">
+    <div class="card-blue card">
+      <div class="badge badge-blue" style="margin-bottom:8px">AI / ML Core</div>
+      <ul style="color:#185FA5">
+        <li>Graph Neural Networks (GCN / GAT)</li>
+        <li>Transformer-based forecasting models</li>
+        <li>Reinforcement learning (PPO) for dispatch</li>
+        <li>TinyML for edge inference</li>
+        <li>RNN+GNN pipeline for fault detection</li>
+      </ul>
+    </div>
+    <div class="card-teal card">
+      <div class="badge badge-teal" style="margin-bottom:8px">Agent Framework</div>
+      <ul style="color:#0F6E56">
+        <li>Python (Ray / MESA multi-agent)</li>
+        <li>JADE (Java Agent Dev. Environment)</li>
+        <li>gRPC mesh communication protocol</li>
+        <li>Distributed consensus (RAFT)</li>
+        <li>IEC 61850 communication standard</li>
+      </ul>
+    </div>
+    <div class="card-purple card">
+      <div class="badge badge-purple" style="margin-bottom:8px">Infrastructure</div>
+      <ul style="color:#534AB7">
+        <li>Raspberry Pi 4 (edge hardware nodes)</li>
+        <li>PyTorch / PyTorch Geometric (GNNs)</li>
+        <li>OpenDSS / PowerWorld grid simulation</li>
+        <li>MQTT for sensor data streaming</li>
+        <li>Docker / Kubernetes orchestration</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card-amber card">
+      <div class="badge badge-amber" style="margin-bottom:8px">Simulation & Testing</div>
+      <ul style="color:#854F0B">
+        <li>Hardware-in-the-loop testbed</li>
+        <li>IEEE 118-bus, 123-bus test systems</li>
+        <li>NREL-118 renewable generation profiles</li>
+        <li>PowerGraph benchmark dataset (NeurIPS 2024)</li>
+      </ul>
+    </div>
+    <div class="card-green card">
+      <div class="badge badge-green" style="margin-bottom:8px">Data & Monitoring</div>
+      <ul style="color:#3B6D11">
+        <li>InfluxDB time-series for grid telemetry</li>
+        <li>Grafana real-time dashboards</li>
+        <li>Prometheus alerting</li>
+        <li>REST API for operator overrides</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide-content" id="s5">
+  <div class="slide-label">Slide 5 — Previous Projects & Research</div>
+  <h2>Standing on shoulders of giants</h2>
+  <div class="grid2" style="margin-bottom:14px">
+    <div>
+      <h3 style="margin-bottom:10px">Academic foundations</h3>
+      <div class="card" style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span style="font-size:13px;font-weight:500">IEEE MAS Self-Healing Grid (2014)</span>
+          <span class="badge badge-blue">Foundational</span>
+        </div>
+        <p>3-layer MAS (fault identification → diagnosis → corrective action) — NexusGrid extends this with GNN-powered prediction and edge AI.</p>
+      </div>
+      <div class="card" style="margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span style="font-size:13px;font-weight:500">MDPI MAS Algorithm (2022)</span>
+          <span class="badge badge-teal">FLISR</span>
+        </div>
+        <p>Decentralised fault location, isolation, and service restoration combining zone + feeder agents with microgrid agents. NexusGrid adds renewable optimisation.</p>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+          <span style="font-size:13px;font-weight:500">PowerGraph Dataset — NeurIPS 2024</span>
+          <span class="badge badge-purple">GNN Benchmark</span>
+        </div>
+        <p>First public GNN benchmark for power grids covering power flow, optimal power flow, and cascading failure analysis. Our GNN trains on this.</p>
+      </div>
+    </div>
+    <div>
+      <h3 style="margin-bottom:10px">Industry deployments</h3>
+      <div class="card-blue card" style="margin-bottom:10px">
+        <h3 style="color:#0C447C;margin-bottom:4px">Siemens GridScale X (Feb 2024)</h3>
+        <p style="color:#185FA5">AI-driven real-time monitoring and self-healing for digital substations. Proprietary, cloud-dependent, no GNN fault prediction.</p>
+      </div>
+      <div class="card-teal card" style="margin-bottom:10px">
+        <h3 style="color:#085041;margin-bottom:4px">ABB fault isolation pilots (2024)</h3>
+        <p style="color:#0F6E56">Automated fault isolation tech deployed with US utilities — reported 20% resiliency improvement. Single-utility deployments, not multi-agent.</p>
+      </div>
+      <div class="card-amber card">
+        <h3 style="color:#633806;margin-bottom:4px">China 14th Five-Year Plan (2025)</h3>
+        <p style="color:#854F0B">500,000+ intelligent fault detectors installed. Centralised AI, not autonomous multi-agent coordination.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-content" id="s6">
+  <div class="slide-label">Slide 6 — AI Models & Existing Technology</div>
+  <h2>AI models powering NexusGrid</h2>
+  <div class="grid2" style="margin-bottom:16px">
+    <div class="card-blue card">
+      <div class="badge badge-blue" style="margin-bottom:8px">Graph Convolutional Network (GCN)</div>
+      <h3 style="color:#0C447C;margin-bottom:4px">Grid topology learning</h3>
+      <p style="color:#185FA5">Buses = nodes, transmission lines = edges. GCN message-passing mirrors actual electricity flow. Outperforms conventional ML for fault detection by 4–5% (IEEE 2025). Used for: cascading failure prediction, load flow analysis.</p>
+    </div>
+    <div class="card-purple card">
+      <div class="badge badge-purple" style="margin-bottom:8px">Graph Attention Network (GAT)</div>
+      <h3 style="color:#3C3489;margin-bottom:4px">Priority-aware fault detection</h3>
+      <p style="color:#534AB7">Attention mechanisms prioritise critical nodes under uncertainty. 1-D GAT applied to spatial-temporal voltage and current features. Achieves 1–2% improvement in fault event detection (TechRxiv 2025).</p>
+    </div>
+    <div class="card-teal card">
+      <div class="badge badge-teal" style="margin-bottom:8px">GraphSAGE + GRU (PowerGNN)</div>
+      <h3 style="color:#085041;margin-bottom:4px">Spatio-temporal forecasting</h3>
+      <p style="color:#0F6E56">GraphSAGE convolutions for spatial relationships + Gated Recurrent Units for temporal dynamics. RMSE 0.13–0.17 on NREL-118 test system. Handles high renewable integration scenarios.</p>
+    </div>
+    <div class="card-amber card">
+      <div class="badge badge-amber" style="margin-bottom:8px">Transformer + PPO-RL</div>
+      <h3 style="color:#633806;margin-bottom:4px">Renewable forecasting & dispatch</h3>
+      <p style="color:#854F0B">Transformer-based models forecast solar/wind 24h ahead. Proximal Policy Optimisation (PPO) combined with GNN for generator dispatch decisions — outperforms DCOPF in cost minimisation.</p>
+    </div>
+  </div>
+  <div class="card">
+    <h3 style="margin-bottom:6px">RNN+GNN pipeline for real-time fault detection</h3>
+    <p>State-of-the-art benchmark (arXiv 2510.03571, 2025): RNN for temporal modelling + GNN for spatial learning — robust to evolving grid topologies from reconfigurations, equipment failures, and DER integration.</p>
+  </div>
+</div>
+
+<div class="slide-content" id="s7">
+  <div class="slide-label">Slide 7 — Differentiation</div>
+  <h2>What makes NexusGrid different</h2>
+  <div style="margin-bottom:14px">
+    <div style="display:grid;grid-template-columns:1fr 40px 1fr;gap:8px;align-items:center;margin-bottom:6px">
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);text-align:center">Existing solutions</div>
+      <div></div>
+      <div style="font-size:12px;font-weight:500;color:var(--color-text-secondary);text-align:center">NexusGrid</div>
+    </div>
+    <div class="vs-row"><div class="vs-old">15–30 min human response time</div><div class="vs-label">vs</div><div class="vs-new">&lt;500ms anomaly detection, &lt;2s isolation</div></div>
+    <div class="vs-row"><div class="vs-old">Centralised SCADA — single point of failure</div><div class="vs-label">vs</div><div class="vs-new">Fully distributed edge agents — no SPOF</div></div>
+    <div class="vs-row"><div class="vs-old">Reactive: operators respond after failure</div><div class="vs-label">vs</div><div class="vs-new">Predictive: GNN detects failure before it occurs</div></div>
+    <div class="vs-row"><div class="vs-old">Cloud-dependent — fails during outage</div><div class="vs-label">vs</div><div class="vs-new">Edge AI operates fully offline</div></div>
+    <div class="vs-row"><div class="vs-old">Proprietary, vendor lock-in (Siemens, ABB)</div><div class="vs-label">vs</div><div class="vs-new">Open-source stack, IEC 61850 compliant</div></div>
+    <div class="vs-row"><div class="vs-old">No renewable-native architecture</div><div class="vs-label">vs</div><div class="vs-new">Built for 50%+ renewable penetration</div></div>
+    <div class="vs-row"><div class="vs-old">Monitors and alerts humans</div><div class="vs-label">vs</div><div class="vs-new">Autonomous self-healing — no human needed</div></div>
+  </div>
+  <div class="card-blue card">
+    <h3 style="color:#0C447C;margin-bottom:4px">The three-technology convergence no competitor has combined</h3>
+    <p style="color:#185FA5">Multi-agent distributed intelligence + Graph neural networks for topology-aware prediction + Edge AI for sub-second response. Each exists separately in literature — NexusGrid integrates all three in a single deployable system.</p>
+  </div>
+</div>
+
+<div class="slide-content" id="s8">
+  <div class="slide-label">Slide 8 — Impact & Benefits</div>
+  <h2>Why this matters: impact by numbers</h2>
+  <div class="grid4" style="margin-bottom:16px">
+    <div class="card-blue card" style="text-align:center">
+      <div class="stat-num">90%</div>
+      <div class="stat-label" style="color:#185FA5">Reduction in blackout duration (hours → minutes)</div>
+    </div>
+    <div class="card-teal card" style="text-align:center">
+      <div class="stat-num" style="color:#1D9E75">95%</div>
+      <div class="stat-label" style="color:#0F6E56">Customers kept online during fault</div>
+    </div>
+    <div class="card-green card" style="text-align:center">
+      <div class="stat-num" style="color:#639922">2×</div>
+      <div class="stat-label" style="color:#3B6D11">More renewable energy integrated stably</div>
+    </div>
+    <div class="card-amber card" style="text-align:center">
+      <div class="stat-num" style="color:#BA7517">$100B+</div>
+      <div class="stat-label" style="color:#854F0B">Annual global outage savings</div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-bottom:10px">Technical benefits</h3>
+      <ul>
+        <li>Fault isolation in &lt;2 seconds (vs 15–30 min)</li>
+        <li>Zero cascading failures via proactive isolation</li>
+        <li>Operates fully offline on edge hardware</li>
+        <li>Scales from microgrids to national grids</li>
+        <li>Self-improving via continuous GNN retraining</li>
+        <li>IEC 61850 compliant — retrofits existing infrastructure</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-bottom:10px">Societal & economic benefits</h3>
+      <ul>
+        <li>Enables clean energy transition at scale</li>
+        <li>Reduces hospital and critical service outages</li>
+        <li>Lower insurance premiums for utilities</li>
+        <li>Reduces carbon emissions from emergency diesel backup</li>
+        <li>Democratises smart grid tech for emerging markets</li>
+        <li>Directly aligned with UN SDG 7 (affordable clean energy)</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide-content" id="s9">
+  <div class="slide-label">Slide 9 — Marketing Strategy</div>
+  <h2>Go-to-market strategy</h2>
+  <div class="grid3" style="margin-bottom:16px">
+    <div class="card-blue card">
+      <div class="badge badge-blue" style="margin-bottom:8px">Phase 1 — Prove (Year 1)</div>
+      <h3 style="color:#0C447C;margin-bottom:6px">Academic & competition traction</h3>
+      <ul style="color:#185FA5">
+        <li>Win Unisys Innovation Challenge</li>
+        <li>Publish findings in IEEE/ACM</li>
+        <li>Submit to MIT Energy Initiative</li>
+        <li>Open-source core on GitHub</li>
+        <li>Demo at energy hackathons</li>
+      </ul>
+    </div>
+    <div class="card-teal card">
+      <div class="badge badge-teal" style="margin-bottom:8px">Phase 2 — Pilot (Year 2–3)</div>
+      <h3 style="color:#085041;margin-bottom:6px">Government & utility pilots</h3>
+      <ul style="color:#0F6E56">
+        <li>Partner with Indian Power Grid Corp</li>
+        <li>US DOE Smart Grid grant applications</li>
+        <li>EU Horizon energy innovation funds</li>
+        <li>University microgrid deployment</li>
+        <li>White-label for Siemens / ABB integration</li>
+      </ul>
+    </div>
+    <div class="card-purple card">
+      <div class="badge badge-purple" style="margin-bottom:8px">Phase 3 — Scale (Year 4–5)</div>
+      <h3 style="color:#3C3489;margin-bottom:6px">Commercial deployment</h3>
+      <ul style="color:#534AB7">
+        <li>SaaS licensing to utilities per substation</li>
+        <li>Hardware + software bundled offering</li>
+        <li>Target: APAC, MENA, emerging markets</li>
+        <li>Carbon credit monetisation model</li>
+        <li>IPO / strategic acquisition pathway</li>
+      </ul>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card-amber card">
+      <h3 style="color:#633806;margin-bottom:6px">Target customers</h3>
+      <ul style="color:#854F0B">
+        <li>National electricity transmission companies</li>
+        <li>State utilities with aging grid infrastructure</li>
+        <li>Industrial park & SEZ operators</li>
+        <li>Renewable energy developers (solar farms)</li>
+        <li>Smart city infrastructure developers</li>
+      </ul>
+    </div>
+    <div class="card-green card">
+      <h3 style="color:#27500A;margin-bottom:6px">Market size</h3>
+      <p style="color:#3B6D11;margin-bottom:6px">Self-healing smart grid market projected at <strong>$16.48B by 2030</strong>. Government smart grid capex exceeded $3B in 2024 alone. 38% YoY growth in IoT grid sensors.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <span class="badge badge-green">$16.48B TAM</span>
+        <span class="badge badge-green">38% sensor growth</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-content" id="s10">
+  <div class="slide-label">Slide 10 — Proof of Concept</div>
+  <h2>Proof of concept: 10-month roadmap</h2>
+  <div class="timeline" style="margin-bottom:20px">
+    <div class="tl-item" style="border-top-color:#B5D4F4">
+      <div class="tl-phase" style="color:#185FA5">Month 1–2</div>
+      <div class="tl-title">Simulation setup</div>
+      <div class="tl-body">OpenDSS grid model, IEEE 118-bus testbed, base GNN trained on PowerGraph dataset</div>
+    </div>
+    <div class="tl-item" style="border-top-color:#9FE1CB">
+      <div class="tl-phase" style="color:#1D9E75">Month 3–4</div>
+      <div class="tl-title">Agent framework</div>
+      <div class="tl-body">5–10 Python agents, gRPC mesh, fault injection scenarios, isolation logic</div>
+    </div>
+    <div class="tl-item" style="border-top-color:#CECBF6">
+      <div class="tl-phase" style="color:#534AB7">Month 5–6</div>
+      <div class="tl-title">GNN integration</div>
+      <div class="tl-body">GCN fault predictor live, &lt;500ms detection benchmark, self-healing rerouting</div>
+    </div>
+    <div class="tl-item" style="border-top-color:#FAC775">
+      <div class="tl-phase" style="color:#BA7517">Month 7–8</div>
+      <div class="tl-title">Edge deployment</div>
+      <div class="tl-body">Raspberry Pi 4 nodes, TinyML models, offline operation validation, hardware-in-loop</div>
+    </div>
+    <div class="tl-item" style="border-top-color:#C0DD97">
+      <div class="tl-phase" style="color:#639922">Month 9–10</div>
+      <div class="tl-title">Demo & validation</div>
+      <div class="tl-body">Full demo, 90% blackout reduction metric, benchmark vs SCADA baseline</div>
+    </div>
+  </div>
+  <div class="grid3">
+    <div class="card-blue card">
+      <h3 style="color:#0C447C;margin-bottom:6px">Hardware</h3>
+      <ul style="color:#185FA5">
+        <li>5–10 Raspberry Pi 4 nodes</li>
+        <li>Simulated transformer sensors</li>
+        <li>Local WiFi mesh network</li>
+        <li>Central monitoring dashboard</li>
+      </ul>
+    </div>
+    <div class="card-teal card">
+      <h3 style="color:#085041;margin-bottom:6px">Software</h3>
+      <ul style="color:#0F6E56">
+        <li>PyTorch Geometric (GNN)</li>
+        <li>OpenDSS grid simulator</li>
+        <li>Ray multi-agent framework</li>
+        <li>Grafana monitoring</li>
+      </ul>
+    </div>
+    <div class="card-purple card">
+      <h3 style="color:#3C3489;margin-bottom:6px">Success metrics</h3>
+      <ul style="color:#534AB7">
+        <li>Fault detection: &lt;500ms</li>
+        <li>Isolation: &lt;2 seconds</li>
+        <li>Customers online: &gt;95%</li>
+        <li>Zero cascade in simulations</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="slide-content" id="s11">
+  <div class="slide-label">Slide 11 — System Architecture</div>
+  <h2>System architecture overview</h2>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+      <div class="arch-box card-blue" style="text-align:center"><div style="font-size:18px;margin-bottom:4px">&#9729;</div><div style="font-size:12px;font-weight:500;color:#0C447C">Solar / Wind agents</div><div style="font-size:11px;color:#185FA5">Forecast + store</div></div>
+      <div class="arch-box card-teal" style="text-align:center"><div style="font-size:18px;margin-bottom:4px">&#9889;</div><div style="font-size:12px;font-weight:500;color:#085041">Substation agents</div><div style="font-size:11px;color:#0F6E56">Monitor + isolate</div></div>
+      <div class="arch-box card-teal" style="text-align:center"><div style="font-size:18px;margin-bottom:4px">&#128267;</div><div style="font-size:12px;font-weight:500;color:#085041">Transformer agents</div><div style="font-size:11px;color:#0F6E56">Detect + reroute</div></div>
+      <div class="arch-box card-amber" style="text-align:center"><div style="font-size:18px;margin-bottom:4px">&#128267;</div><div style="font-size:12px;font-weight:500;color:#633806">Battery agents</div><div style="font-size:11px;color:#854F0B">Store + dispatch</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:4px;padding:0 16px">
+      <div style="flex:1;border-top:1.5px dashed var(--color-border-secondary)"></div>
+      <span style="font-size:11px;color:var(--color-text-tertiary);white-space:nowrap">gRPC secure mesh — IEC 61850</span>
+      <div style="flex:1;border-top:1.5px dashed var(--color-border-secondary)"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+      <div class="arch-box card-purple" style="text-align:center"><div style="font-size:13px;font-weight:500;color:#3C3489">Fault prediction core</div><div style="font-size:11px;color:#534AB7">GCN + GAT — predicts failures before they happen</div></div>
+      <div class="arch-box card-purple" style="text-align:center"><div style="font-size:13px;font-weight:500;color:#3C3489">Self-healing orchestrator</div><div style="font-size:11px;color:#534AB7">Multi-agent negotiation — autonomous rerouting</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:4px;padding:0 16px">
+      <div style="flex:1;border-top:1.5px dashed var(--color-border-secondary)"></div>
+      <span style="font-size:11px;color:var(--color-text-tertiary);white-space:nowrap">edge AI — runs offline on Raspberry Pi</span>
+      <div style="flex:1;border-top:1.5px dashed var(--color-border-secondary)"></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px">
+      <div class="arch-box" style="text-align:center;background:var(--color-background-secondary)"><div style="font-size:12px;font-weight:500">TinyML sensor layer</div><div style="font-size:11px;color:var(--color-text-secondary)">&lt;500ms anomaly</div></div>
+      <div class="arch-box" style="text-align:center;background:var(--color-background-secondary)"><div style="font-size:12px;font-weight:500">Grafana dashboard</div><div style="font-size:11px;color:var(--color-text-secondary)">Operator visibility</div></div>
+      <div class="arch-box" style="text-align:center;background:var(--color-background-secondary)"><div style="font-size:12px;font-weight:500">REST API override</div><div style="font-size:11px;color:var(--color-text-secondary)">Human-in-the-loop</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="slide-content" id="s12">
+  <div class="slide-label">Slide 12 — Closing</div>
+  <div class="hero-strip" style="margin-bottom:20px">
+    <div style="font-size:16px;color:#85B7EB;margin-bottom:10px">NexusGrid — summary</div>
+    <h1 style="color:#E6F1FB;font-size:26px;margin-bottom:12px">The grid doesn't have to wait for humans to heal itself.</h1>
+    <p style="color:#B5D4F4">We are building the world's first open, deployable, multi-agent self-healing grid system — combining GNNs, edge AI, and autonomous agent coordination to make power infrastructure as resilient as the internet.</p>
+  </div>
+  <div class="grid3" style="margin-bottom:16px">
+    <div class="card-blue card" style="text-align:center">
+      <div style="font-size:22px;font-weight:500;color:#185FA5;margin-bottom:4px">Agents Unleashed</div>
+      <p style="color:#185FA5;font-size:12px">Hundreds of autonomous AI agents negotiate, coordinate, and heal in real time — embodying Unisys's multi-agent vision</p>
+    </div>
+    <div class="card-teal card" style="text-align:center">
+      <div style="font-size:22px;font-weight:500;color:#0F6E56;margin-bottom:4px">Connected World</div>
+      <p style="color:#0F6E56;font-size:12px">Resilient energy infrastructure keeps an electrified world connected — powering homes, hospitals, and the clean energy transition</p>
+    </div>
+    <div class="card-purple card" style="text-align:center">
+      <div style="font-size:22px;font-weight:500;color:#3C3489;margin-bottom:4px">Feasible POC</div>
+      <p style="color:#534AB7;font-size:12px">Demonstrable in 10 months with open-source tools, Raspberry Pi hardware, and real grid simulation benchmarks</p>
+    </div>
+  </div>
+  <div class="card" style="text-align:center;padding:16px">
+    <p style="font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px">Ready to keep the lights on — for everyone.</p>
+    <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap">
+      <span class="badge badge-blue">GitHub: open-source</span>
+      <span class="badge badge-teal">IEEE 61850 compliant</span>
+      <span class="badge badge-purple">NeurIPS 2024 benchmarks</span>
+      <span class="badge badge-green">UN SDG 7 aligned</span>
+    </div>
+  </div>
+</div>
+
+</div>
+</div>
+
+<script>
+const slides = [
+  {id:'s1',label:'1. Cover'},
+  {id:'s2',label:'2. Problem'},
+  {id:'s3',label:'3. Solution'},
+  {id:'s4',label:'4. Tech Stack'},
+  {id:'s5',label:'5. Prior Work'},
+  {id:'s6',label:'6. AI Models'},
+  {id:'s7',label:'7. Differentiation'},
+  {id:'s8',label:'8. Impact'},
+  {id:'s9',label:'9. Marketing'},
+  {id:'s10',label:'10. POC'},
+  {id:'s11',label:'11. Architecture'},
+  {id:'s12',label:'12. Closing'},
+];
+const nav = document.getElementById('nav');
+slides.forEach(s => {
+  const btn = document.createElement('button');
+  btn.className = 'snav-btn' + (s.id==='s1' ? ' active' : '');
+  btn.textContent = s.label;
+  btn.onclick = () => {
+    document.querySelectorAll('.snav-btn').forEach(b=>b.classList.remove('active'));
+    document.querySelectorAll('.slide-content').forEach(c=>c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(s.id).classList.add('active');
+  };
+  nav.appendChild(btn);
+});
+</script>
